@@ -1,7 +1,7 @@
 package br.com.dio.model;
 
 import lombok.Getter;
-import lombok.ToString;
+
 
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Stream;
 
-@ToString
+
 public abstract class Wallet {
     @Getter
     private final BankService serviceType;

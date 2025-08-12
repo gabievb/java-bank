@@ -51,7 +51,7 @@ public class Main {
                 case 10 -> investmentRepository.list().forEach(System.out::println);
                 case 11 -> investmentRepository.listWallets().forEach(System.out::println);
                 case 12 -> {
-                    investmentRepository.updateAmount(); //!!!!!!!!!!!
+                    investmentRepository.updateAmount();
                     System.out.println("Investimentos atualizados com sucesso!");
                 }
                 case 13 -> checkHistory();
@@ -63,12 +63,12 @@ public class Main {
 
     //Case 1: Criar Conta
     private static void createAccount(){
-        System.out.println("Informe as chaves pix(separadas por ';')");
+        System.out.println("Informe as chaves pix(separadas por ';'): ");
         var pix = Arrays.stream(scanner.next().split(";")).toList();
-        System.out.println("Informe o valor inicial de depósito");
+        System.out.println("Informe o valor inicial de depósito: ");
         var amount = scanner.nextLong();
         var wallet = accountRepository.create(pix, amount);
-        System.out.println("Conta criada" + wallet);
+        System.out.println("Conta criada: " + wallet);
     }
 
     //Case 2: Criar Investimento
@@ -89,7 +89,7 @@ public class Main {
         System.out.println("Informe o identificador do investimento: ");
         var investmentId = scanner.nextInt();
         var investmentWallet = investmentRepository.initInvestment(acccount, investmentId);
-        System.out.println("Conta de investimento criada:" + investmentWallet);
+        System.out.println("Conta de investimento criada: " + investmentWallet);
 
     }
 
